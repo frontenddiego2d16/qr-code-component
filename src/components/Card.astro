@@ -1,0 +1,71 @@
+<section
+  class="card w-80 h-auto p-5 relative z-0 drop-shadow-[0_0_25px] drop-shadow-primary"
+>
+  <div
+    class="w-40 h-2 mx-auto shape relative z-0 drop-shadow-[0_0_20px] drop-shadow-shine mb-3"
+  >
+  </div>
+
+  <slot />
+</section>
+
+<style>
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #10232c;
+    z-index: -1;
+    border: 2px solid #2de2e6;
+    clip-path: polygon(
+      16px 0,
+      calc(100% - 16px) 0,
+      100% 16px,
+      100% calc(100% - 16px),
+      calc(100% - 16px) 100%,
+      16px 100%,
+      0 calc(100% - 16px),
+      0 16px
+    );
+  }
+
+  .shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #2de2e6;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  }
+</style>
+
+<!-- .shape {
+  clip-path: polygon(
+    0 0,              /* esquina superior izquierda recta */
+    100% 0,           /* esquina superior derecha recta */
+    100% 50%,         /* lado derecho hasta mitad */
+    80% 100%,         /* curva simulada abajo derecha */
+    20% 100%,         /* curva simulada abajo izquierda */
+    0 50%             /* lado izquierdo hasta mitad */
+  );
+} -->
+
+<!-- clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    56% 100%,
+    50% 82%,
+    44% 100%,
+    0 100%
+); -->
+
+<!-- clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    58% 100%,
+    50% 65%,
+    42% 100%,
+    0 100%
+); -->
